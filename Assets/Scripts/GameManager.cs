@@ -1,0 +1,44 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+public class GameManager : MonoBehaviour
+{
+	public GameObject pauseScreen;
+	private bool paused;
+
+	// Start is called before the first frame update
+	void Start()
+	{
+
+	}
+
+	// Update is called once per frame
+	void Update()
+	{
+		//Check if the user has pressed the P key
+		if (Input.GetKeyDown(KeyCode.P))
+		{
+			GamePaused();
+		}
+	}
+
+	void GamePaused()
+	{
+		if (!paused)
+		{
+			paused = true;
+			pauseScreen.gameObject.SetActive(true);
+			Time.timeScale = 0f;
+		}
+		else
+		{
+			paused = false;
+			pauseScreen.gameObject.SetActive(false);
+			Time.timeScale = 1f;
+		}
+	}
+}
