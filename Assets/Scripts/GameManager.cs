@@ -8,7 +8,9 @@ using UnityEngine.UIElements;
 public class GameManager : MonoBehaviour
 {
 	public GameObject pauseScreen;
+
 	private bool paused;
+	private Animal selectedAnimal;
 
 	// Start is called before the first frame update
 	void Start()
@@ -42,9 +44,14 @@ public class GameManager : MonoBehaviour
 		if (Physics.Raycast(ray, out hit)) 
 		{ 
 			Animal animal = hit.collider.GetComponent<Animal>();
-			if (animal != null) 
+			if (animal != null)
 			{
+				selectedAnimal = animal;
 				animal.MakeSound();
+			}
+			else if (selectedAnimal != null) 
+			{
+				selectedAnimal.MoveTo(hit.point);
 			}
 		}
 	}

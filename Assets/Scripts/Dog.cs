@@ -20,11 +20,6 @@ public class Dog : Animal // INHERITANCE
         
     }
 
-	public override void Walk()
-	{
-        base.Walk();
-	}
-
 	public override void MakeSound()
 	{
         audioSource.PlayOneShot(woof);

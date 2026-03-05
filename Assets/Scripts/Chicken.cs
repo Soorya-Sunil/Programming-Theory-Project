@@ -8,8 +8,6 @@ public class Chicken : Animal
 
     AudioSource audioSource;
 
-
-
     // Start is called before the first frame update
     void Start()
     {
@@ -21,11 +19,6 @@ public class Chicken : Animal
     {
         
     }
-
-	public override void Walk()
-	{
-        base.Walk();
-	}
 
 	public override void MakeSound()  // POLYMORPHISM
 	{

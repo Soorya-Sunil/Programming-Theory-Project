@@ -1,10 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public abstract class Animal : MonoBehaviour
 {
     public float moveSpeed;
+
+    private Vector3 targetPos;
+
+    public bool isMoving = false;
 
     // Start is called before the first frame update
     void Start()
@@ -13,14 +18,23 @@ public abstract class Animal : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        
+        if (isMoving) 
+        {
+			transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
+
+            if (Vector3.Distance(transform.position, targetPos) < 0.1f)
+			{  
+                isMoving = false;
+            }
+        }
     }
 
-    public virtual void Walk() 
-    { 
-        moveSpeed = 10.0f;
+    public void MoveTo(Vector3 position) 
+    {
+		targetPos = position;
+        isMoving = true;
     }
 
     public virtual void MakeSound() 
