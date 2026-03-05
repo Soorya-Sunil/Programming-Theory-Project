@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
 	{
-
+		
 	}
 
 	// Update is called once per frame
@@ -24,9 +24,33 @@ public class GameManager : MonoBehaviour
 		{
 			GamePaused();
 		}
+
+
+		if (Input.GetMouseButtonDown(0)) 
+		{
+			HandleSelection();
+			
+		}
 	}
 
-	void GamePaused()
+
+	void HandleSelection() // ABSTRACTION
+	{ 
+		Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+		RaycastHit hit;
+
+		if (Physics.Raycast(ray, out hit)) 
+		{ 
+			Animal animal = hit.collider.GetComponent<Animal>();
+			if (animal != null) 
+			{
+				animal.MakeSound();
+			}
+		}
+	}
+
+
+	void GamePaused() // ABSTRACTION
 	{
 		if (!paused)
 		{
