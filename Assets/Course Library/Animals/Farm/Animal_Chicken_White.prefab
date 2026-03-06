@@ -145,6 +145,7 @@ GameObject:
   m_Component:
   - component: {fileID: 476096}
   - component: {fileID: 3237615934487377682}
+  - component: {fileID: 1508182308808731501}
   - component: {fileID: 2007368369482923991}
   - component: {fileID: 585880763469418586}
   m_Layer: 0
@@ -192,6 +193,27 @@ MonoBehaviour:
   moveSpeed: 5
   isMoving: 0
   chirp: {fileID: 8300000, guid: f24d47d17780b0248b5a8578b1e19c97, type: 3}
+--- !u!95 &1508182308808731501
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120214}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 693459689483f9e4aa5a1a6e8b37269e, type: 3}
+  m_Controller: {fileID: 9100000, guid: 89ce2bbff124d224986dcf79ae85990c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!65 &2007368369482923991
 BoxCollider:
   m_ObjectHideFlags: 0

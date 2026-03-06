@@ -21,17 +21,15 @@ public class GameManager : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-		//Check if the user has pressed the P key
-		if (Input.GetKeyDown(KeyCode.P))
+		//Check if the user has pressed the ESC key
+		if (Input.GetKeyDown(KeyCode.Escape))
 		{
 			GamePaused();
 		}
 
-
-		if (Input.GetMouseButtonDown(0)) 
+		if (Input.GetMouseButtonDown(0))
 		{
 			HandleSelection();
-			
 		}
 	}
 
