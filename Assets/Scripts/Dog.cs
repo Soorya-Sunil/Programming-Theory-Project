@@ -14,12 +14,6 @@ public class Dog : Animal // INHERITANCE
         audioSource = GetComponent<AudioSource>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
 	public override void MakeSound()
 	{
         audioSource.PlayOneShot(woof);

@@ -14,12 +14,6 @@ public class Chicken : Animal
         audioSource = GetComponent<AudioSource>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
 	public override void MakeSound()  // POLYMORPHISM
 	{
         audioSource.PlayOneShot(chirp);

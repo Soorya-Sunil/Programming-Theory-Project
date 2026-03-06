@@ -5,17 +5,10 @@ using UnityEngine.UIElements;
 
 public abstract class Animal : MonoBehaviour
 {
-    public float moveSpeed;
+	public bool isMoving { get; private set; }  // ENCAPSULATION
+	public float moveSpeed;
 
-    private Vector3 targetPos;
-
-    public bool isMoving = false;
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+	private Vector3 targetPos;
 
     // Update is called once per frame
     void FixedUpdate()

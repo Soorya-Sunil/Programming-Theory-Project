@@ -12,12 +12,6 @@ public class GameManager : MonoBehaviour
 	private bool paused;
 	private Animal selectedAnimal;
 
-	// Start is called before the first frame update
-	void Start()
-	{
-		
-	}
-
 	// Update is called once per frame
 	void Update()
 	{
@@ -35,7 +29,12 @@ public class GameManager : MonoBehaviour
 
 
 	void HandleSelection() // ABSTRACTION
-	{ 
+	{
+		if (paused)
+		{
+			return;
+		}
+
 		Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 		RaycastHit hit;
 
